@@ -16,6 +16,10 @@ on:
 jobs:
   # This workflow contains a single job called "build"
   build:
+    env:
+      MY_VAR: "Mi primera Variable de Entorno"
+      Region: "Peru"
+      Cantidad: 12345
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
@@ -39,3 +43,9 @@ jobs:
         run: |
           echo Impresion de mi primera linea de mi flujo de trabajo.
           
+      # Impresion de variable de Entorno
+      - name: Impresionde variables de entorno
+        run: |
+          echo "La variable de entorno es: $MY_VAR"
+          echo "Region es: ${{env.Region}}"
+          echo "La Cantidad es: ${{env.Cantidad}}"
